@@ -1,0 +1,90 @@
+<style>
+  .events-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .event-card {
+    flex: 0 1;
+    min-width: 350px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    # overflow: hidden;
+  }
+
+  .event-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .event-content {
+    padding: 8px;
+  }
+
+  .event-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+  }
+
+  .event-details {
+    font-size: 14px;
+  }
+
+  .event-detail-item {
+    margin-bottom: 8px;
+  }
+
+  .event-detail-label {
+    font-weight: bold;
+  }
+
+  .event-state {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-top: 8px;
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+</style>
+
+<h1>Events</h1>
+
+<div class="events-container">
+  <% @events.each do |event| %>
+    <div class="event-card">
+      <% if event.image_link.present? %>
+        <img src="<%= event.image_link %>" alt="<%= event.title %>" class="event-image" onerror="this.style.display='none'">
+      <% else %>
+        <div class="event-image" style="display: flex; align-items: center; justify-content: center; color: #999;">
+          No Image
+        </div>
+      <% end %>
+      <div class="event-content">
+        <h3 class="event-title"><%= event.title %></h3>
+        <div class="event-details">
+          <% if event.starts_at.present? %>
+            <div class="event-detail-item">
+              <span class="event-detail-label">Starts:</span> <%= event.starts_at.strftime("%B %d, %Y at %I:%M %p") rescue event.starts_at %>
+            </div>
+          <% end %>
+          <% if event.ends_at.present? %>
+            <div class="event-detail-item">
+              <span class="event-detail-label">Ends:</span> <%= event.ends_at.strftime("%B %d, %Y at %I:%M %p") rescue event.ends_at %>
+            </div>
+          <% end %>
+          <% if event.description.present? %>
+            <div class="event-detail-item">
+              <%= truncate(event.description, length: 100) %>
+            </div>
+          <% end %>
+          <span class="event-state"><%= event.state.humanize %></span>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

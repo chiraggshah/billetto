@@ -9,6 +9,6 @@ class FetchEventsService
   end
 
   def call(limit: DEFAULT_LIMIT)
-    @conn.get(EVENTS_URL, { limit: })
+    @conn.get(EVENTS_URL, { limit: }) || { "data" => [] }
   end
 end

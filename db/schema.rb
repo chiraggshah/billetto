@@ -20,7 +20,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_01_122227) do
     t.text "description"
     t.string "state", default: "draft", null: false
     t.string "image_link"
-    t.datetime "starts_at", null: false
+    t.datetime "starts_at"
     t.datetime "ends_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

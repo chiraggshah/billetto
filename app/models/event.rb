@@ -13,5 +13,5 @@ class Event < ApplicationRecord
 
   validates :billetto_id, presence: true, uniqueness: true
   validates :state, presence: true, inclusion: { in: states.keys }
-  validates_presence_of :title, :starts_at
+  validates :title, presence: true
 end

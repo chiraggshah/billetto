@@ -17,11 +17,6 @@ class EventTest < ActiveSupport::TestCase
     assert_not @event.valid?
   end
 
-  def test_should_not_be_valid_without_starts_at
-    @event.starts_at = nil
-    assert_not @event.valid?
-  end
-
   def test_should_not_be_valid_without_billetto_id
     @event.billetto_id = nil
     assert_not @event.valid?

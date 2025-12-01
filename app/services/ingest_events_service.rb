@@ -10,9 +10,9 @@ class IngestEventsService
     ingest_events(limit)
 
     if @errors.any?
-      Rails.logger.error "Error importing #{@errors.count} events: #{@errors.inspect}"
+      puts "Error importing #{@errors.count} events: #{@errors.inspect}"
     else
-      Rails.logger.info "All events ingested successfully"
+      puts "All events ingested successfully"
     end
   end
 

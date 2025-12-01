@@ -6,8 +6,7 @@ class CreateEvents < ActiveRecord::Migration[7.2]
       t.text :description
       t.string :state, default: 'draft', null: false
       t.string :image_link
-
-      t.datetime :starts_at, null: false
+      t.datetime :starts_at
       t.datetime :ends_at
 
       t.timestamps

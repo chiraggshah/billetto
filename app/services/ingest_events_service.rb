@@ -19,10 +19,10 @@ class IngestEventsService
   private
 
     def ingest_events(limit)
-      events(limit).each do |event|
-        ingest_event(event)
+      events(limit).each do |attributes|
+        ingest_event(attributes)
       rescue => e
-        @errors << { event_id: event["id"], error: e.message }
+        @errors << { event_id: attributes["id"], error: e.message }
       end
     end
 
@@ -30,15 +30,16 @@ class IngestEventsService
       @service.call(limit:)["data"]
     end
 
-    def ingest_event(event)
-      Event.create!(
-        billetto_id: event["id"],
-        title: event["title"],
-        description: event["description"],
-        image_link: event["image_link"],
-        starts_at: event["startdate"],
-        ends_at: event["enddate"],
-        state: Event.states[event["state"].to_sym]
+    def ingest_event(attributes)
+      event = Event.find_or_initialize_by(billetto_id: attributes["id"])
+      event.assign_attributes(
+        title: attributes["title"],
+        description: attributes["description"],
+        image_link: attributes["image_link"],
+        starts_at: attributes["startdate"],
+        ends_at: attributes["enddate"],
+        state: Event.states[attributes["state"].to_sym]
       )
+      event.save!
     end
 end

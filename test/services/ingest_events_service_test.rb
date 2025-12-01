@@ -15,22 +15,6 @@ class IngestEventsServiceTest < ActiveSupport::TestCase
     end
   end
 
-  def test_call_should_return_errors_if_events_are_invalid
-    # fetch 1 event, by default it will fetch event with id 1
-    stub_billetto_api("public/events", mock_response(1), query: { limit: 1 })
-    @service.call(limit: 1)
-
-    # fetch 2 events, by default it will fetch events with id 1 and 2
-    stub_billetto_api("public/events", mock_response(2), query: { limit: 2 })
-
-    assert_difference "Event.count" do
-      @service.call(limit: 2)
-
-      # should return 1 error because event with id 1 already exists
-      assert_equal @service.instance_variable_get(:@errors).count, 1
-    end
-  end
-
   private
 
     def mock_response(count)

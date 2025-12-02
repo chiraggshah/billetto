@@ -50,6 +50,12 @@
     background: #e8f5e9;
     color: #2e7d32;
   }
+
+  .event-votes {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
 </style>
 
 <h1>Events</h1>
@@ -83,7 +89,11 @@
             </div>
           <% end %>
           <span class="event-state"><%= event.state.humanize %></span>
-        </div>
+          </div>
+          <div class="event-votes">
+            <%= link_to "Like", event_votes_path(event), data: { turbo_method: :post } %>
+            <%= link_to "Dislike", event_votes_path(event), data: { turbo_method: :delete } %>
+          </div>
       </div>
     </div>
   <% end %>

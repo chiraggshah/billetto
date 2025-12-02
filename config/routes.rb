@@ -16,6 +16,9 @@ Rails.application.routes.draw do
 
   resources :events, only: [:index]
 
+  post   "events/:event_id/votes", to: "votes#create",  as: :event_votes
+  delete "events/:event_id/votes", to: "votes#destroy"
+
   # Defines the root path route ("/")
   root "events#index"
 

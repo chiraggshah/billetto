@@ -1,0 +1,29 @@
+<h1>Sign In</h1>
+
+<% if flash[:alert] %>
+  <div style="color: red; margin-bottom: 16px;"><%= flash[:alert] %></div>
+<% end %>
+
+<% if flash[:notice] %>
+  <div style="color: green; margin-bottom: 16px;"><%= flash[:notice] %></div>
+<% end %>
+
+<%= form_with url: sign_in_path, method: :post, local: true do |form| %>
+  <div style="margin-bottom: 16px;">
+    <%= form.label :email, "Email:" %>
+    <%= form.email_field :email, required: true, style: "width: 300px; padding: 8px;" %>
+  </div>
+
+  <div style="margin-bottom: 16px;">
+    <%= form.label :password, "Password:" %>
+    <%= form.password_field :password, required: true, style: "width: 300px; padding: 8px;" %>
+  </div>
+
+  <div>
+    <%= form.submit "Sign In", style: "padding: 8px 16px; cursor: pointer;" %>
+  </div>
+<% end %>
+
+<p style="margin-top: 16px; font-size: 14px; color: #666;">
+  If you dont have an account, enter your email and password above to create one.
+</p>

@@ -18,6 +18,21 @@
   </head>
 
   <body>
+    <div style="padding: 16px; border-bottom: 1px solid #e0e0e0; margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <%= link_to "Billetto", root_path, style: "text-decoration: none; color: #000; font-weight: bold; font-size: 20px;" %>
+        </div>
+        <div>
+          <% if signed_in? %>
+            <span style="margin-right: 16px;">Hello, <%= current_user["email"] %></span>
+            <%= link_to "Sign Out", sign_out_path, data: { turbo_method: :delete }, style: "text-decoration: none; color: #666; padding: 8px 16px; border: 1px solid #ccc; border-radius: 4px;" %>
+          <% else %>
+            <%= link_to "Sign In", sign_in_path, style: "text-decoration: none; color: #666; padding: 8px 16px; border: 1px solid #ccc; border-radius: 4px;" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
     <%= yield %>
   </body>
 </html>

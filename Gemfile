@@ -37,6 +37,7 @@ gem "bootsnap", require: false
 gem "dotenv-rails"
 gem 'faraday'
 gem 'clerk-sdk-ruby', require: "clerk"
+gem 'rails_event_store'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

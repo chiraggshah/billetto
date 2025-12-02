@@ -53,8 +53,18 @@
 
   .event-votes {
     display: flex;
-    gap: 8px;
+    gap: 16px;
     margin-top: 8px;
+  }
+
+  .event-vote-buttons {
+    display: flex;
+    gap: 16px;
+  }
+
+  .event-vote-buttons a {
+    text-decoration: none;
+    cursor: pointer;
   }
 </style>
 
@@ -91,8 +101,13 @@
           <span class="event-state"><%= event.state.humanize %></span>
           </div>
           <div class="event-votes">
-            <%= link_to "Like", event_votes_path(event), data: { turbo_method: :post } %>
-            <%= link_to "Dislike", event_votes_path(event), data: { turbo_method: :delete } %>
+            <span id="event-<%= event.id %>-upvotes" class="event-vote-count">Upvotes: <%= event.upvotes %></span>
+            <span id="event-<%= event.id %>-downvotes" class="event-vote-count">Downvotes: <%= event.downvotes %></span>
+          </div>
+
+          <div class="event-vote-buttons">
+            <%= link_to "👍 Upvote", event_votes_path(event), data: { turbo_method: :post, turbo_stream: true } %>
+            <%= link_to "👎 Downvote", event_votes_path(event), data: { turbo_method: :delete, turbo_stream: true } %>
           </div>
       </div>
     </div>

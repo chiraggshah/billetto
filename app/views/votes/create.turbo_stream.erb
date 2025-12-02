@@ -1,0 +1,7 @@
+<%= turbo_stream.update "event-#{@event.id}-upvotes" do %>
+  Upvotes: <%= @event.upvotes %>
+<% end %>
+
+<%= turbo_stream.update "event-#{@event.id}-downvotes" do %>
+  Downvotes: <%= @event.downvotes %>
+<% end %>

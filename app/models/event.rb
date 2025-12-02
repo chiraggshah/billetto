@@ -14,4 +14,14 @@ class Event < ApplicationRecord
   validates :billetto_id, presence: true, uniqueness: true
   validates :state, presence: true, inclusion: { in: states.keys }
   validates :title, presence: true
+
+  has_one :vote_count, class_name: "EventVoteCount", dependent: :destroy
+
+  def upvotes
+    vote_count&.upvotes.to_i
+  end
+
+  def downvotes
+    vote_count&.downvotes.to_i
+  end
 end

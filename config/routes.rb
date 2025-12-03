@@ -14,12 +14,11 @@ Rails.application.routes.draw do
   post "sign_in", to: "sessions#create"
   delete "sign_out", to: "sessions#destroy"
 
-  resources :events, only: [:index]
+  resources :events, only: [ :index ]
 
   post   "events/:event_id/votes", to: "votes#create",  as: :event_votes
   delete "events/:event_id/votes", to: "votes#destroy"
 
   # Defines the root path route ("/")
   root "events#index"
-
 end

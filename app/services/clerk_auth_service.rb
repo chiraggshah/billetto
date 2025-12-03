@@ -27,7 +27,7 @@ class ClerkAuthService
   private
 
   def find_user
-    users = @sdk.users.get_user_list(email_address: [@input_email]) || []
+    users = @sdk.users.get_user_list(email_address: [ @input_email ]) || []
 
     ## for some reason the API doesn't filter with the email provided. It returns all users.
     ## So we need to filter the users by the email address.
@@ -37,7 +37,7 @@ class ClerkAuthService
   end
 
   def create_user
-    req = ClerkHttpClient::CreateUserRequest.new(email_address: [@input_email], password: @password)
+    req = ClerkHttpClient::CreateUserRequest.new(email_address: [ @input_email ], password: @password)
     @user = @sdk.users.create_user(req)
     @notice_message = "Account created successfully"
   rescue => e

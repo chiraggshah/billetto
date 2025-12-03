@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 class EventTest < ActiveSupport::TestCase
-
   def setup
-    @event = Event.create!(title: 'Music Festival', starts_at: Time.now, billetto_id: '1234')
+    @event = Event.create!(title: "Music Festival", starts_at: Time.now, billetto_id: "1234")
   end
 
   def test_should_be_valid_with_valid_attributes
